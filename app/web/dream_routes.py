@@ -1,13 +1,14 @@
 from fastapi import APIRouter, Depends
 from sqlmodel import Session
 from app.data.schema import DreamEntryCreate
+from app.data.models import DreamEntry
 from app.data.database import get_session
 from app.service.dream_service import save_dream, get_all_dreams
 
 router = APIRouter()
 
 @router.post("/entries")
-def dream_post(dream_entry: DreamEntryCreate, session: Session=Depends(get_session)):
+def dream_post(dream_entry: DreamEntryCreate, session: Session=Depends(get_session)) -> DreamEntry:
     """
     Handles a POST request to create a new dream entry.
 
@@ -35,7 +36,7 @@ def dream_post(dream_entry: DreamEntryCreate, session: Session=Depends(get_sessi
 
 
 @router.get("/entries")
-def dream_get(session: Session=Depends(get_session)):
+def dream_get(session: Session=Depends(get_session)) -> list[DreamEntry]:
     """
     Handle a GET request to list every saved dream entry.
 

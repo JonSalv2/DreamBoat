@@ -21,3 +21,5 @@ __pycache__/
 *.dump
 pgdata/
 
+# Project notes
+notes.txt

@@ -1,4 +1,4 @@
-from sqlmodel import  Session, SQLModel, select
+from sqlmodel import  Session, select
 from app.data.schema import DreamEntryCreate
 from app.data.models import DreamEntry
 from app.data.database import get_session
@@ -52,7 +52,7 @@ def get_all_dreams(session: Session):
     # object, not the actual rows yet
     results = session.exec(statement)
     # Convert the result object into an actual list of DreamEntry rows
-    all_entries = results.all()
+    all_entries = list(results.all())
 
     return all_entries
 
