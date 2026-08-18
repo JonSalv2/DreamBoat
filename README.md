@@ -9,17 +9,21 @@ This is a personal portfolio project, built phase-by-phase from a written build 
 **What works today**
 
 - FastAPI app running under Uvicorn
+- `GET /health` — dependency-free liveness check
 - `POST /entries` accepts a dream (title, text) and persists it to PostgreSQL
 - `GET /entries` returns every saved entry
+- Explicit response type annotations on both entry routes
 - Layered architecture: `web` -> `service` -> `data`
 - Postgres round-trip verified through Swagger UI
+- Automated test suite (pytest + FastAPI TestClient) covering both entry endpoints — 2/2 passing
+
 
 **Not built yet**
 
 - Frontend (Jinja2 + HTMX templates planned)
 - Users, authentication, and per-user data
 - Alembic migrations (currently using `SQLModel.metadata.create_all` for dev)
-- Automated test suite (pytest + TestClient, next up)
+- Test isolation (tests currently run against the dev database)
 - LLM-assisted dream interpretation and motif tracking
 
 ## Stack
@@ -100,6 +104,7 @@ Visit `http://localhost:8000/docs` for the interactive Swagger UI.
 
 | Method | Path | Purpose |
 |--------|-----------|--------------------------------|
+| GET    | `/health`  | Liveness check (no dependencies)|
 | GET    | `/entries` | List every saved dream entry   |
 | POST   | `/entries` | Save a new dream (title, text) |
 
@@ -109,7 +114,7 @@ Visit `http://localhost:8000/docs` for the interactive Swagger UI.
 
 Working phase-by-phase through a written build plan. Currently in Phase 1.
 
-- **Phase 1**: Web app (no AI). Persistence slice done; tests, templates, users, and auth still ahead.
+- **Phase 1**: Web app (no AI). Persistence slice, tests, and response contracts done; templates, users, and auth still ahead.
 - **Phase 2**: LLM-assisted interpretation and a motif index that surfaces recurring symbols across a user's dreams over time.
 - **Phase 3**: Dockerize (app + Postgres, single-command startup).
 - **Phase 4**: Deploy to AWS.
