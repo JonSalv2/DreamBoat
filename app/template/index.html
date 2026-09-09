@@ -1,0 +1,49 @@
+<html >
+
+    <head>
+        <!-- Local copy rather than a CDN — see StaticFiles mount in main.py -->
+        <script src="static/htmx.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+        <link rel="stylesheet" href="static/styles.css">
+    </head>
+
+    <body>
+
+        <h1>DreamBoat</h1>
+
+        <!-- Posts to /entries/form (not /entries) since that route returns an
+            HTML fragment HTMX can swap in, rather than JSON.
+            hx-select pulls just the <tr> out of dream_row.html's response,
+            discarding the <table> wrapper that only exists to make the row
+            parseable. beforeend appends it after existing rows rather than
+            replacing the list. hx-on::after-request clears the form once saved. -->
+        
+        <form hx-post="/entries/form" hx-select="tbody > tr" hx-swap="beforeend" hx-target="#dream-list" hx-on::after-request="this.reset()">
+            <label>Title</label><br>
+            <input type="text" name="title" required><br>
+
+            <label>Text</label><br>
+            <textarea name="text" required></textarea><br>
+
+            <input type="submit" value="Submit">
+        </form>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Text</th>
+            </tr>
+            <!-- id="dream-list" is the target HTMX appends new rows into -->
+            <tbody id="dream-list">
+                {% for dream in dreams %}
+                    <tr>
+                        <td>{{dream.title}}</td>
+                        <td>{{dream.text}}</td>
+                    </tr>
+                {% endfor %}
+            </tbody> 
+        </table>
+
+    </body>
+
+</html>

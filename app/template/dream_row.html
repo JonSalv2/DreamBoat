@@ -1,0 +1,17 @@
+<!-- Rendered by dream_post_form and returned to HTMX after a form submit.
+     The <table>/<tbody> wrapper is NOT meant to end up in the page, it
+     exists only so the browser can legally parse the <tr>. A bare <tr>
+     with no table ancestor gets stripped to plain text by the HTML parser
+     (foster parenting), which is why the wrapper is required here.
+     index.html's hx-select="tbody > tr" extracts just the row and discards
+     the rest. Kept separate from index.html's loop because this template
+     only ever represents one newly-created dream. -->
+
+<table>
+    <tbody>
+        <tr>
+            <td>{{dream.title}}</td>
+            <td>{{dream.text}}</td>
+        </tr>
+    </tbody>
+</table>

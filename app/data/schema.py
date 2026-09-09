@@ -10,7 +10,7 @@ class DreamEntryCreate(SQLModel):
     DreamEntry.
     """
 
-    # Only what a user is allowed to submit — no id, no created_at,
+    # Only what a user is allowed to submit, no id, no created_at,
     # since those belong to the server, not the client
     title:str
     text:str

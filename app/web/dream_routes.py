@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Request, Depends, Form
 from sqlmodel import Session
+from app.web.templating import template_obj
 from app.data.schema import DreamEntryCreate
 from app.data.models import DreamEntry
 from app.data.database import get_session
@@ -33,6 +34,37 @@ def dream_post(dream_entry: DreamEntryCreate, session: Session=Depends(get_sessi
     dream_post_entry = save_dream(session, dream_entry)
 
     return dream_post_entry
+
+
+@router.post("/entries/form")
+def dream_post_form(request: Request, session: Session=Depends(get_session), title: str = Form(), text: str = Form()):
+    """Handle an HTMX form submission to create a new dream entry.
+
+    Unlike POST /entries, this route receives form-encoded data (not JSON)
+    and returns a rendered HTML fragment (not a DreamEntry object), so it
+    can be swapped directly into the page by HTMX. Reuses save_dream from
+    the service layer rather than duplicating any save logic.
+
+    Args:
+        request (Request): Required by Jinja2Templates to render a response.
+        session (Session): Injected by FastAPI for this request only.
+        title (str): The dream's title, parsed from the form body.
+        text (str): The dream's text, parsed from the form body.
+
+    Returns:
+        TemplateResponse: A single rendered <tr> (dream_row.html) containing
+        the newly saved entry, ready for HTMX to append to the page.
+    """
+
+    # Bundle the raw form fields into the same schema save_dream expects,
+    # so no logic has to be duplicated between this route and dream_post
+    new_entry = DreamEntryCreate(title=title, text=text)
+
+    dream_form_entry = save_dream(session, new_entry)
+
+    # Render just this one row as HTML (not the full page) since that's
+    # all HTMX needs to swap into #dream-list
+    return template_obj.TemplateResponse(request, "dream_row.html", {"dream":dream_form_entry})
 
 
 @router.get("/entries")

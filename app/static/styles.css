@@ -1,0 +1,15 @@
+/* Simple.css makes body a grid; stop rows from stretching to fill height */
+body {
+    align-content: start;
+    row-gap: 1rem;
+}
+
+/* Trim Simple.css's generous table cell padding */
+th, td {
+    padding: 0.5rem 0.75rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
