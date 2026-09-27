@@ -25,7 +25,7 @@ class DreamEntry(SQLModel, table=True):
     title: str
     text: str
 
-    # default_factory (not default) ensures a fresh timestamp i
+    # default_factory (not default) ensures a fresh timestamp is
     # generated per row, rather than one fixed value shared by every entry
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), sa_type=TIMESTAMP(timezone=True))
 
@@ -55,4 +55,6 @@ class User(SQLModel, table=True):
     # and anything that would put one here is a bug.
     password_hash: str = Field(nullable=False)
 
+    # default_factory (not default) ensures a fresh timestamp is
+    # generated per row, rather than one fixed value shared by every entry
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), sa_type=TIMESTAMP(timezone=True))
